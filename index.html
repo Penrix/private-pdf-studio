@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline PDF Merger, Splitter &amp; Image-to-PDF — 100% Client-Side</title>
+  <meta name="description" content="Merge PDFs, split or extract pages, and convert images to PDF offline in your browser. Zero uploads, zero servers, zero sign-up.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Offline PDF Merger, Splitter &amp; Image-to-PDF</h1>
+      <p class="sub">Process contracts, tax docs, and scans locally — zero server uploads</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="merge" type="button">Merge PDFs</button>
+      <button class="tab" data-tab="split" type="button">Split / Extract</button>
+      <button class="tab" data-tab="img2pdf" type="button">Images → PDF</button>
+    </nav>
+  </header>
+
+  <div class="privacy">
+    🔒 100% Offline in Your Browser — Your PDFs Never Leave Your Device.
+  </div>
+
+  <main class="container">
+    <!-- MERGE TAB -->
+    <section id="panel-merge" class="panel">
+      <div id="mergeDrop" class="dropzone">
+        <strong>Drop PDF files here to merge</strong><br>
+        <span>or click to select multiple .pdf files</span>
+        <input id="mergeInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+      <ul id="mergeList" class="file-list"></ul>
+      <div class="actions">
+        <button id="mergeBtn" class="primary" type="button" disabled>Merge &amp; Download PDF</button>
+        <button id="mergeClear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <!-- SPLIT TAB -->
+    <section id="panel-split" class="panel" hidden>
+      <div id="splitDrop" class="dropzone">
+        <strong>Drop one PDF file to split or extract pages</strong><br>
+        <span>or click to choose a .pdf file</span>
+        <input id="splitInput" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+      <div id="splitInfo" class="info-box" hidden></div>
+      <div class="field-row">
+        <label for="pageRanges">Pages to extract (e.g. <code>1-3, 5, 7-9</code>):</label>
+        <input id="pageRanges" type="text" placeholder="1-3, 5">
+      </div>
+      <div class="actions">
+        <button id="splitExtractBtn" class="primary" type="button" disabled>Extract Range as PDF</button>
+        <button id="splitBurstBtn" type="button" disabled>Download Each Page Separately</button>
+      </div>
+    </section>
+
+    <!-- IMG2PDF TAB -->
+    <section id="panel-img2pdf" class="panel" hidden>
+      <div id="imgDrop" class="dropzone">
+        <strong>Drop JPG, PNG, or WebP images here</strong><br>
+        <span>or click to select images to combine into a PDF</span>
+        <input id="imgInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      </div>
+      <ul id="imgList" class="file-list"></ul>
+      <div class="field-row">
+        <label for="pageFit">Page Size:</label>
+        <select id="pageFit">
+          <option value="a4">Fit inside A4 (Auto Portrait/Landscape)</option>
+          <option value="native">Match Original Image Dimensions</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="imgBtn" class="primary" type="button" disabled>Create &amp; Download PDF</button>
+        <button id="imgClear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <p id="statusMsg" class="status">Ready. All processing uses local WebAssembly/JS inside your browser.</p>
+  </main>
+
+  <footer class="foot">
+    Part of <strong>Penrix Privacy Tools</strong>:
+    <a href="https://penrix.github.io/">All Tools</a> ·
+    <a href="https://penrix.github.io/private-invoice-maker/">Invoice Maker</a> ·
+    <a href="https://penrix.github.io/private-image-compressor/">Image Compressor</a> ·
+    <a href="https://penrix.github.io/private-json-csv-studio/">JSON/CSV Studio</a>
+  </footer>
+
+  <script src="pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
